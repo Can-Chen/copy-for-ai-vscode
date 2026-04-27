@@ -1,0 +1,49 @@
+{
+  "name": "copy-for-ai-vscode",
+  "displayName": "Copy for AI",
+  "description": "Copy the current VS Code file location in an AI-friendly format.",
+  "version": "1.0.0",
+  "publisher": "local",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:copy-for-ai.copyLocation"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "copy-for-ai.copyLocation",
+        "title": "Copy Location for AI",
+        "category": "Copy for AI"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "copy-for-ai.copyLocation",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "pnpm run compile",
+    "build": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.39",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.2"
+  },
+  "dependencies": {
+    "vsce": "^2.15.0"
+  }
+}
